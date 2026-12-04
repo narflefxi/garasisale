@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garasi Sale Bali</title>
+<style>
+/* VOICE: warm, clear and polite; easy for neighbours aged 50-60 and still charming for younger buyers
+   IDEA: a neighbourhood notice board: big readable cards, one WhatsApp button per item
+   PICTURE: friendly flat illustration of someone tidying up boxes, and two neighbours at their windows
+   COLOUR and TYPE: cream paper, olive green, coral prices, ink; Londrina Solid 400 logo + Archivo body at 18px
+   LAYOUT: hero (logo, promise, WhatsApp), three plain facts, large catalog, steps, contact */
+@font-face{font-family:Logo;src:url(fonts/shrikhand-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Arch;src:url(fonts/archivo-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Arch;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Note;src:url(fonts/caveat-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#f4efe3;--card:#fffdf8;--ink:#1e1d19;--soft:#4a473f;--green:#3f6b33;--green2:#5c8a45;--coral:#c8452f;--line:#d8cfba;--wa:#1f8f4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Arch,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:14px;background:var(--wa);color:#fff;font-weight:600;font-size:19px;text-decoration:none;border:0;cursor:pointer}
+.wa svg{width:24px;height:24px;flex:none}
+.ghost{background:transparent;color:var(--ink);border:2.5px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;font-size:15px;color:var(--soft);border-bottom:2px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) 0}
+.logo{font:400 clamp(56px,8vw,100px)/1.05 Logo,"Arial Rounded MT Bold",sans-serif;margin:0;color:var(--green);letter-spacing:.01em}
+.logo span{color:var(--ink)}
+.promise{font-size:clamp(24px,2.6vw,32px);line-height:1.25;font-weight:600;margin:18px 0 6px}
+.en{font-size:16px;color:var(--soft);margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero img{width:100%;height:auto;display:block}
+.hand{font:600 26px/1 Note,cursive;color:var(--coral);margin:0 0 6px;transform:rotate(-3deg);display:inline-block}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero img{max-width:460px;margin:0 auto}}
+</style>
+<header class="wrap">
+  <div class="top"><span>Garage sale dari satu rumah di Bali</span><span id="upd">Update …</span></div>
+  <div class="hero">
+    <div>
+      <p class="hand">lagi beres-beres rumah!</p>
+      <h1 class="logo">Garasi <span>Sale</span></h1>
+      <p class="promise">Barang bekas layak pakai,<br>harga tetangga.</p>
+      <p class="en">Preloved stuff at neighbour prices · pickup in Bali</p>
+      <div class="cta">
+        <a class="wa" id="waTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Tanya via WhatsApp</a>
+        <a class="wa ghost" href="#katalog">Lihat barang</a>
+      </div>
+    </div>
+    <img src="img/hero.svg" alt="Ilustrasi orang beres-beres rumah dengan kardus dan tanaman">
+  </div>
+</header>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:12px}
+.fact{background:var(--green);color:#fffdf8;border-radius:16px;padding:18px 20px}
+.fact b{display:block;font-size:20px}
+.fact span{font-size:16px;opacity:.9}
+@media(max-width:700px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="wrap facts" aria-label="Info singkat">
+  <div class="fact"><b>Ambil di rumah</b><span>Lokasi di Bali, alamat dikirim lewat WhatsApp</span></div>
+  <div class="fact"><b>Bayar tunai atau transfer</b><span>Bayar waktu ambil barang</span></div>
+  <div class="fact"><b>Boleh nego tipis</b><span>Barang dicek dulu sebelum dibayar</span></div>
+</section>
+
+<style>
+#katalog{padding-top:40px}
+.cat-h h2{font:400 clamp(44px,6vw,64px)/1 Logo,sans-serif;color:var(--green);margin:0}
+.cat-h p{margin:6px 0 18px;color:var(--soft)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.f{border:2.5px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 20px;min-height:52px;font-weight:600;font-size:18px;cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.srch{flex:1 1 240px;min-height:52px;border:2.5px solid var(--ink);border-radius:999px;padding:8px 20px;background:var(--card);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;background:#e9e3d5;cursor:zoom-in;border:0;padding:0;display:block;width:100%;overflow:hidden}
+.ph img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;padding:4px 12px;border-radius:999px}
+.badge.sold{background:var(--coral)}.badge.held{background:#b07c12}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{font-size:20px;font-weight:600;line-height:1.3;margin:0}
+.pr{font-size:30px;font-weight:600;color:var(--coral);line-height:1.1;white-space:nowrap}
+.kon{font-size:16px;color:var(--green);font-weight:600}
+.ket{font-size:16px;color:var(--soft);margin:0}
+.code{font-size:14px;color:var(--soft)}
+.body .wa{margin-top:auto;width:100%}
+.card.sold img{filter:grayscale(1);opacity:.55}
+.card.sold .wa{background:#9a958a;pointer-events:none}
+.empty{padding:40px 0;font-size:20px;text-align:center}
+</style>
+<main class="wrap" id="katalog">
+  <div class="cat-h"><h2>Daftar barang</h2><p>Ketuk foto untuk memperbesar. Ketuk tombol hijau untuk pesan lewat WhatsApp.</p></div>
+  <div class="ctrl" id="filters"><input class="srch" id="q" type="search" placeholder="Cari barang, misal: lampu" aria-label="Cari barang"></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="empty" id="empty" hidden>Barang tidak ditemukan. Coba kata lain.</p>
+</main>
+
+<style>
+.how{margin-top:64px;background:var(--card);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;padding-top:48px;padding-bottom:48px}
+.how h2{font:400 clamp(40px,5vw,56px)/1 Logo,sans-serif;color:var(--green);margin:0 0 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;font-size:19px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;font:400 24px Logo,sans-serif}
+.how img{width:100%;height:auto}
+.contact{margin-top:24px;font-size:20px}
+.contact b{font-size:26px;display:block;color:var(--ink)}
+@media(max-width:780px){.how .wrap{grid-template-columns:1fr}}
+footer{padding:22px 0 32px;font-size:15px;color:var(--soft)}
+</style>
+<section class="how"><div class="wrap">
+  <div>
+    <h2>Cara beli</h2>
+    <ol class="steps">
+      <li>Pilih barang yang Bapak/Ibu suka.</li>
+      <li>Ketuk tombol hijau "Pesan via WhatsApp". Pesan sudah otomatis terisi.</li>
+      <li>Kami balas, lalu barang disimpankan untuk Bapak/Ibu.</li>
+      <li>Ambil di rumah kami, cek barangnya, lalu bayar tunai atau transfer.</li>
+    </ol>
+    <p class="contact">WhatsApp kami:<b id="waNum">0817-9194-498</b></p>
+  </div>
+  <img src="img/tetangga.svg" alt="Ilustrasi dua tetangga saling menyapa dari jendela">
+</div></section>
+<footer class="wrap">Garasi Sale · Bali · Harga baru di detail barang adalah perkiraan dari toko online.</footer>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--card)}
+dialog::backdrop{background:rgba(30,29,25,.7)}
+dialog img{width:100%;max-height:72vh;object-fit:contain;display:block;background:#e9e3d5}
+dialog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;flex-wrap:wrap}
+dialog p{margin:0;font-weight:600}
+</style>
+<dialog id="dlg" aria-label="Foto barang"><img id="dimg" alt=""><div class="row"><p id="dtx"></p><button class="wa ghost" id="dcl">Tutup</button></div></dialog>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const waIcon=document.querySelector('#waTop svg').outerHTML;
+const grid=document.getElementById('grid'),q=document.getElementById('q'),dlg=document.getElementById('dlg');
+let data={toko:{},items:[]},cat='Semua',wa='';
+const waLink=t=>'https://wa.me/'+wa+'?text='+encodeURIComponent(t);
+const lbl={dipesan:['Sedang dipesan','held'],terjual:['Sudah laku','sold']};
+function render(){
+  const t=q.value.trim().toLowerCase();
+  const list=data.items.filter(i=>(cat==='Semua'||i.kategori===cat)&&(!t||(i.nama+' '+i.ket+' '+i.id).toLowerCase().includes(t)));
+  list.sort((a,b)=>(a.status==='terjual')-(b.status==='terjual'));
+  grid.innerHTML=list.map(i=>{const st=lbl[i.status];const msg=`Halo, saya mau tanya ${i.nama} (${i.id}) harga ${rp(i.harga)} di Garasi Sale. Masih ada?`;
+    return `<article class="card ${st?st[1]:''}">
+    <button class="ph" data-id="${esc(i.id)}" aria-label="Perbesar foto ${esc(i.nama)}"><img src="${esc(i.foto)}" alt="${esc(i.nama)}" loading="lazy">${st?`<span class="badge ${st[1]}">${st[0]}</span>`:''}</button>
+    <div class="body"><h3 class="nm">${esc(i.nama)}</h3><div class="pr">${esc(rp(i.harga))}</div>
+    <div class="kon">${esc(i.kondisi)}</div><p class="ket">${esc(i.ket)}</p>
+    <div class="code">Kode ${esc(i.id)}${i.baru?` · harga baru ${esc(i.baru)}`:''}</div>
+    <a class="wa" href="${i.status==='terjual'?'#':esc(waLink(msg))}" target="_blank" rel="noopener">${waIcon}${i.status==='terjual'?'Sudah laku':'Pesan via WhatsApp'}</a></div></article>`}).join('');
+  document.getElementById('empty').hidden=list.length>0;
+}
+function filters(){
+  const cats=['Semua',...new Set(data.items.map(i=>i.kategori))];
+  const box=document.getElementById('filters');
+  box.insertAdjacentHTML('afterbegin',cats.map(c=>`<button class="f" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join(''));
+  box.addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;cat=b.dataset.c;box.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;const i=data.items.find(x=>x.id===b.dataset.id);if(!i)return;
+  const im=document.getElementById('dimg');im.src=i.foto;im.alt=i.nama;document.getElementById('dtx').textContent=i.nama+' · '+rp(i.harga);dlg.showModal();});
+document.getElementById('dcl').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+q.addEventListener('input',render);
+fetch('items.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  data=d;wa=(d.toko.whatsapp||'').replace(/\D/g,'');
+  document.getElementById('upd').textContent='Update '+(d.toko.update||'');
+  document.getElementById('waTop').href=waLink('Halo, saya lihat Garasi Sale. Mau tanya barangnya.');
+  if(d.toko.whatsappTampil)document.getElementById('waNum').textContent=d.toko.whatsappTampil;
+  filters();render();
+}).catch(()=>{const e=document.getElementById('empty');e.hidden=false;e.textContent='Daftar barang belum bisa dimuat. Coba muat ulang halaman.';});
+}
+</script>
+</body>
+</html>

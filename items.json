@@ -1,0 +1,26 @@
+{
+  "toko": {
+    "nama": "Garasi Sale",
+    "tagline": "Preloved stuff, harga tetangga",
+    "lokasi": "Bali",
+    "whatsapp": "628179194498",
+    "whatsappTampil": "0817-9194-498",
+    "update": "5 Desember 2026"
+  },
+  "items": [
+    {"id":"S1-01","nama":"Slendertone System-Abs (EMS abs belt)","kategori":"Olahraga","harga":350000,"baru":"± Rp1,1 jt","kondisi":"Bekas, ada box","ket":"Sabuk EMS otot perut, controller bisa dicas. Gel pad sebaiknya diganti baru untuk pemakai baru.","foto":"img/slendertone.jpg","status":"tersedia"},
+    {"id":"S1-02","nama":"Gym rings (ring kayu + ring hitam)","kategori":"Olahraga","harga":200000,"baru":"± Rp500 rb","kondisi":"Bekas, baik","ket":"Ring untuk pull-up, dips, latihan gantung.","foto":"img/gymring.jpg","status":"tersedia"},
+    {"id":"S1-03","nama":"Ab roller 2 roda","kategori":"Olahraga","harga":40000,"baru":"± Rp70–150 rb","kondisi":"Bekas, baik","ket":"Roda latihan otot perut, gagang busa.","foto":"img/abroller.jpg","status":"tersedia"},
+    {"id":"S1-04","nama":"Push-up bar (sepasang)","kategori":"Olahraga","harga":35000,"baru":"± Rp50–130 rb","kondisi":"Bekas, busa agak aus","ket":"Sepasang stand push-up, kokoh. Busa gagang ada bekas pakai.","foto":"img/pushup.jpg","status":"tersedia"},
+    {"id":"S1-05","nama":"Matras yoga abu-abu","kategori":"Olahraga","harga":50000,"baru":"± Rp70–230 rb","kondisi":"Bekas, baik","ket":"Matras yoga tekstur anti-slip, sudah digulung rapi.","foto":"img/yogamat.jpg","status":"tersedia"},
+    {"id":"S1-06","nama":"Lampu emergency Krisbow KN-3060L","kategori":"Rumah","harga":60000,"baru":"± Rp90–180 rb","kondisi":"Bekas","ket":"Lampu darurat LED isi ulang, 3 mode, ada pegangan.","foto":"img/krisbow.jpg","status":"tersedia"},
+    {"id":"S1-07","nama":"Senter kepala (headlamp) isi ulang","kategori":"Rumah","harga":25000,"baru":"± Rp30–80 rb","kondisi":"Bekas","ket":"Headlamp LED, colokan cas langsung ke stop kontak.","foto":"img/headlamp.jpg","status":"tersedia"},
+    {"id":"S2-01","nama":"Box kontainer tutup hijau ±50 L","kategori":"Rumah","harga":50000,"baru":"","kondisi":"Bekas, ada lecet","ket":"Ukuran 49 × 37 × 31 cm, dengan klip dan pegangan.","foto":"img/boxhijau.jpg","status":"tersedia"},
+    {"id":"S2-02","nama":"Box kontainer tutup biru ±19 L","kategori":"Rumah","harga":30000,"baru":"","kondisi":"Bekas, baik","ket":"Ukuran 37,5 × 22,5 × 23 cm, bening, dengan klip.","foto":"img/boxbiru.jpg","status":"tersedia"},
+    {"id":"S1-08","nama":"Tali ratchet oranye (2 pcs)","kategori":"Otomotif & Alat","harga":80000,"baru":"± Rp70–140 rb/pcs","kondisi":"Bekas, seperti baru","ket":"Tali pengikat barang dengan ratchet dan kait, dijual sepasang.","foto":"img/ratchet.jpg","status":"tersedia"},
+    {"id":"S1-09","nama":"Segitiga pengaman Suzuki (2 unit)","kategori":"Otomotif & Alat","harga":50000,"baru":"± Rp35–65 rb/unit","kondisi":"Bekas, baik","ket":"Segitiga reflektor lipat, dua unit, dengan box Suzuki.","foto":"img/segitiga.jpg","status":"tersedia"},
+    {"id":"S1-10","nama":"Joyko MX-6600A price labeller","kategori":"Otomotif & Alat","harga":70000,"baru":"± Rp130 rb","kondisi":"Bekas, ada box","ket":"Alat label harga 2 baris 10 digit. Cocok buat warung atau toko.","foto":"img/joyko.jpg","status":"tersedia"},
+    {"id":"S1-11","nama":"Paket mainan tiup: bola pantai, ban, kasur","kategori":"Mainan & Kolam","harga":60000,"baru":"","kondisi":"Bekas, dalam keadaan kempes","ket":"Bola pantai Intex 51 cm, ban pelampung, dan kasur angin hijau. Dijual satu paket.","foto":"img/paket_tiup.jpg","status":"tersedia"},
+    {"id":"S1-12","nama":"Kasur angin navy","kategori":"Mainan & Kolam","harga":100000,"baru":"","kondisi":"Bekas","ket":"Kasur angin warna navy, dilipat. Ukuran menyusul.","foto":"img/kasurnavy.jpg","status":"tersedia"}
+  ]
+}
