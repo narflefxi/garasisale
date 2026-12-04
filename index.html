@@ -172,7 +172,18 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;c
 document.getElementById('dcl').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 q.addEventListener('input',render);
-fetch('items.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+const SHEET='https://docs.google.com/spreadsheets/d/1h9AWHCCoZXOTqFNLNuDlNfafK_zjpVMc7bfEJVTABLQ/gviz/tq?tqx=out:csv';
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+  else if(c==='"')q=true;else if(c===','){r.push(f);f='';}else if(c==='\n'){r.push(f);rows.push(r);r=[];f='';}else if(c!=='\r')f+=c;}
+  if(f||r.length){r.push(f);rows.push(r);}return rows;}
+const stMap={jual:'tersedia',dipesan:'dipesan',terjual:'terjual',laku:'terjual'};
+function fromSheet(t){const rows=parseCSV(t);const h=rows.shift().map(x=>x.trim().toLowerCase());const g=(r,k)=>(r[h.indexOf(k)]||'').trim();
+  return rows.map(r=>({id:g(r,'kode'),nama:g(r,'barang'),status:stMap[g(r,'status').toLowerCase()],harga:Number(g(r,'harga').replace(/[^\d]/g,''))||0,
+    kategori:g(r,'kategori')||'Lainnya',kondisi:g(r,'kondisi'),ket:g(r,'keterangan'),baru:g(r,'harga baru'),foto:g(r,'foto')||'img/hero.svg'}))
+    .filter(i=>i.id&&i.status&&i.nama);}
+Promise.all([fetch('items.json',{cache:'no-store'}).then(r=>r.json()),fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():null).catch(()=>null)]).then(([d,csv])=>{
+  if(csv&&!/^\s*</.test(csv)){try{const it=fromSheet(csv);if(it.length)d.items=it;}catch(e){}}
   data=d;wa=(d.toko.whatsapp||'').replace(/\D/g,'');
   document.getElementById('upd').textContent='Update '+(d.toko.update||'');
   document.getElementById('waTop').href=waLink('Halo, saya lihat Garasi Sale. Mau tanya barangnya.');
